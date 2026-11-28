@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClinicShare — İlk pasiyentlərin, risksiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7FAF9;--card:#FFFFFF;--sage:#EBF3F0;--line:#DCE7E3;
+  --em:#0D7A5F;--em-d:#095C47;--mint:#22A07B;
+  --h:#0F1F1C;--b:#475B56;--meta:#7A8F8A;
+  --ok:#16A34A;--pend:#D97706;--red:#DC2626;
+  --r:16px;--r-in:12px;
+  --hf:"Plus Jakarta Sans",system-ui,sans-serif;--uf:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--b);font:16px/1.6 var(--uf)}
+h1,h2,h3{font-family:var(--hf);color:var(--h);margin:0;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.num{font-variant-numeric:tabular-nums}
+.glass{background:rgba(255,255,255,.72);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(13,122,95,.18);box-shadow:0 8px 32px rgba(13,122,95,.06)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 16px var(--uf);padding:14px 24px;border-radius:9999px;border:1px solid var(--em);background:var(--em);color:#fff;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--em-d);border-color:var(--em-d)}
+.btn.ghost{background:#fff;color:var(--em)}
+.btn.ghost:hover{background:var(--sage)}
+.btn.sm{padding:10px 20px;font-size:15px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:9999px;background:var(--sage);color:var(--em);font:600 13px var(--uf)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(34,160,123,.18)}
+
+/* nav bar (like the reference) */
+header{position:sticky;top:0;z-index:30;background:rgba(247,250,249,.92);backdrop-filter:blur(10px)}
+.nav{display:flex;align-items:center;gap:32px;height:84px}
+.logo{display:flex;align-items:center;gap:10px;font:800 21px var(--hf);color:var(--h)}
+.logo i{width:36px;height:36px;border-radius:10px;background:var(--em);display:grid;place-items:center;color:#fff;font-style:normal;font-size:22px}
+.links{display:flex;gap:28px;margin-left:auto;font:500 15px var(--uf);color:var(--h)}
+.links a{position:relative;padding:4px 0}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--em);transform:scaleX(0);transition:transform .2s}
+.links a:hover{color:var(--em)}.links a:hover::after{transform:scaleX(1)}
+.nbtn{display:flex;gap:10px}
+.rule{height:2px;background:linear-gradient(90deg,var(--line),var(--mint),var(--line));border-radius:2px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center;padding:48px 0 64px}
+.hero .txt{grid-column:span 6}
+.hero h1{font-size:56px;line-height:1.08;margin:20px 0}
+.hero h1 em{font-style:normal;color:var(--em)}
+.hero p{font-size:19px;margin:0 0 32px;max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:22px;margin-top:30px;font:500 14px var(--uf);flex-wrap:wrap}
+.trust span::before{content:"✓";color:var(--em);font-weight:700;margin-right:6px}
+.hero .vis{grid-column:span 6;position:relative}
+.hero .vis::before{content:"";position:absolute;inset:-40px -20px;background:radial-gradient(circle at 60% 50%,rgba(34,160,123,.22),transparent 62%)}
+.hero .vis img{position:relative;width:100%;height:500px;object-fit:cover;border-radius:var(--r);border:1px solid var(--line);display:block}
+
+/* stats — transparent */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;background:transparent;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.stats div{border-left:1px solid var(--line);padding-left:20px}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font:800 32px var(--hf);color:var(--em)}
+.stats span{font-size:14px}
+
+section{padding:88px 0 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px}
+.sh h2{font-size:40px;line-height:1.15}
+.sh p{margin:10px 0 0;max-width:560px}
+
+/* steps with photos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.step .ph{position:relative}
+.step img{width:100%;height:190px;object-fit:cover;display:block}
+.step .n{position:absolute;left:16px;bottom:-20px;width:44px;height:44px;border-radius:12px;background:var(--em);color:#fff;display:grid;place-items:center;font:800 18px var(--hf);border:3px solid #fff}
+.step .in{padding:34px 24px 24px}
+.step h3{font-size:20px;margin-bottom:8px}
+.step p{margin:0;font-size:15px}
+
+/* rooms */
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.room{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.room:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(13,122,95,.08)}
+.room img{width:100%;height:240px;object-fit:cover;display:block}
+.room .in{padding:18px 20px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.room h3{font-size:18px;margin-bottom:8px}
+.room .badge{font-size:12px;padding:4px 10px}
+.room .price{font:600 16px var(--uf);color:var(--h);white-space:nowrap}
+
+/* doctors (like reference "Həkimlərimiz") */
+.dh{display:flex;justify-content:space-between;align-items:center}
+.dh h2{font-size:44px}
+.arr{display:flex;gap:12px}
+.arr button{width:48px;height:48px;border-radius:50%;border:0;background:var(--sage);color:var(--em);font-size:20px;cursor:pointer}
+.arr button:hover{background:var(--em);color:#fff}
+.under{margin:18px 0 32px;height:1px;background:var(--line);position:relative}
+.under::before{content:"";position:absolute;left:0;top:-1px;width:24px;height:3px;background:var(--em);border-radius:2px}
+.dtrack{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 72px)/4);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+.dtrack::-webkit-scrollbar{display:none}
+.doc{scroll-snap-align:start;text-align:center}
+.doc .pic{aspect-ratio:5/6;border-radius:var(--r);overflow:hidden;background:var(--sage);border:1px solid var(--line);position:relative}
+.doc .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.doc .pic .ini{width:100%;height:100%;display:grid;place-items:center;font:800 56px var(--hf);color:var(--em)}
+.doc .pic .st{position:absolute;left:12px;top:12px;background:#FEF3C7;color:var(--pend);border-radius:9999px;padding:4px 10px;font:600 12px var(--uf)}
+.doc .pic .vf{position:absolute;left:12px;top:12px;background:#fff;color:var(--em);border-radius:9999px;padding:4px 10px;font:600 12px var(--uf)}
+.doc h3{font-size:21px;margin:16px 0 4px;color:#0B4F63}
+.doc span{font-size:15px}
+
+/* contact */
+.contact{position:relative;margin:88px 0 0;padding:72px 0;background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+.contact::before{content:"";position:absolute;right:-10%;top:-30%;width:70%;height:160%;background:radial-gradient(circle,rgba(34,160,123,.16),transparent 60%)}
+.cg{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center}
+.cg .l{grid-column:span 5}
+.cg .l h2{font-size:40px;line-height:1.15;margin:16px 0}
+.cg .l ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.cg .l li::before{content:"✓";color:var(--em);font-weight:700;margin-right:10px}
+.cform{grid-column:8/span 5;border-radius:var(--r);padding:28px;display:grid;gap:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--sage);padding:4px;border-radius:9999px}
+.seg input{display:none}
+.seg span{display:block;text-align:center;padding:10px;border-radius:9999px;font:600 14px var(--uf);cursor:pointer}
+.seg input:checked+span{background:var(--card);color:var(--em);box-shadow:0 1px 4px rgba(15,31,28,.08)}
+.f label{display:block;font:500 13px var(--uf);color:var(--h);margin-bottom:6px}
+.f input,.f select{width:100%;font:15px var(--uf);color:var(--h);padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-in);background:#fff;outline:0}
+.f input:focus,.f select:focus{border-color:var(--em);box-shadow:0 0 0 3px rgba(13,122,95,.12)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.msg{display:none;padding:12px 14px;border-radius:var(--r-in);font:500 14px var(--uf)}
+.msg.ok{display:block;background:#DCFCE7;color:var(--ok)}.msg.err{display:block;background:#FEE2E2;color:var(--red)}
+footer{padding:28px 0;font-size:14px;color:var(--meta)}
+footer .wrap{display:flex;justify-content:space-between}
+
+/* join modal */
+dialog{border:0;padding:0;border-radius:20px;width:min(520px,92vw);box-shadow:0 24px 64px rgba(15,31,28,.25)}
+dialog::backdrop{background:rgba(15,31,28,.45);backdrop-filter:blur(3px)}
+.mh{padding:24px 28px 0;display:flex;justify-content:space-between;align-items:start}
+.mh h2{font-size:24px}.mh p{margin:4px 0 0;font-size:14px}
+.x{border:0;background:var(--sage);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;color:var(--h)}
+#jf{padding:20px 28px 28px;display:grid;gap:14px}
+.up{display:flex;gap:14px;align-items:center}
+.up .pv{width:64px;height:64px;border-radius:50%;background:var(--sage) center/cover;border:1px solid var(--line);display:grid;place-items:center;color:var(--em);font:700 20px var(--hf);flex:0 0 auto}
+.up label{cursor:pointer;color:var(--em);font:600 14px var(--uf)}
+.up input{display:none}
+.chk{display:flex;gap:10px;font-size:13px;align-items:start}
+.chk input{margin-top:3px;accent-color:var(--em)}
+
+@media(max-width:960px){
+  .links{display:none}
+  .hero .txt,.hero .vis,.cg .l,.cform{grid-column:1/-1}
+  .hero h1{font-size:40px}.hero .vis img{height:320px}
+  .stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0;padding-left:0}
+  .steps,.rooms{grid-template-columns:1fr}.dtrack{grid-auto-columns:70%}
+  .sh{flex-direction:column;align-items:flex-start}.sh h2,.cg .l h2,.dh h2{font-size:32px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="nav">
+      <a class="logo" href="#top"><i>+</i>ClinicShare</a>
+      <nav class="links">
+        <a href="#how">Necə işləyir</a>
+        <a href="#rooms">Otaqlar</a>
+        <a href="#doctors">Həkimlər</a>
+        <a href="#about">Haqqımızda</a>
+        <a href="#join">Əlaqə</a>
+      </nav>
+      <div class="nbtn">
+        <a class="btn ghost sm" href="/app">Daxil ol</a>
+        <button class="btn sm" data-join>Həkim kimi qoşul</button>
+      </div>
+    </div>
+    <div class="rule"></div>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+  <!-- HERO -->
+  <div class="hero" id="about">
+    <div class="txt">
+      <span class="badge"><span class="dot"></span>Bakıda pilot · 2 klinika, 10 həkim</span>
+      <h1>İlk pasiyentlərin — <em>risksiz.</em></h1>
+      <p>Klinikaların boş otaqlarını pulsuz rezerv et. Otaq yalnız pasiyentlər yazılanda təsdiqlənir — dolmasa, heç nə itirmirsən.</p>
+      <div class="cta">
+        <button class="btn" data-join>Həkim kimi qoşul →</button>
+        <a class="btn ghost" href="#join">Klinikamı əlavə et</a>
+      </div>
+      <div class="trust"><span>Əvvəlcədən ödəniş yoxdur</span><span>Doğrulanmış həkimlər</span><span>Lisenziyalı klinikalar</span></div>
+    </div>
+    <div class="vis"><img src="img/room8.webp" alt="Tərəfdaş klinikanın otağı"></div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div><b class="num">0 AZN</b><span>otaq üçün əvvəlcədən ödəniş</span></div>
+    <div><b class="num">48 saat</b><span>pasiyent yığmaq üçün vaxt</span></div>
+    <div><b class="num">2</b><span>pasiyent — otaq kilidlənir</span></div>
+    <div><b class="num">−20%</b><span>ilk yazılan pasiyentə endirim</span></div>
+  </div>
+
+  <!-- HOW -->
+  <section id="how">
+    <div class="sh"><div><h2>Necə işləyir</h2><p>Əvvəl tələb, sonra otaq. Üç addım.</p></div></div>
+    <div class="steps">
+      <div class="step"><div class="ph"><img src="img/step1.jpg" alt="Klinikada boş kabinet"><div class="n">1</div></div><div class="in"><h3>Boş saatı seç</h3><p>Klinikaların açdığı pəncərələrdən birini ödənişsiz şərti növbəyə götür.</p></div></div>
+      <div class="step"><div class="ph"><img src="img/step2.jpg" alt="Pasiyent telefonla yazılır"><div class="n">2</div></div><div class="in"><h3>Pasiyentlər yazılsın</h3><p>Növbən pasiyentlərə görünür. 48 saatda 2 pasiyent dolanda otaq sənindir.</p></div></div>
+      <div class="step"><div class="ph"><img src="img/step3.jpg" alt="Həkim pasiyenti qəbul edir"><div class="n">3</div></div><div class="in"><h3>Qəbula gəl</h3><p>Ödəniş avtomatik bölünür: klinikaya otaq haqqı, sənə qəbul gəliri.</p></div></div>
+    </div>
+  </section>
+
+  <!-- ROOMS -->
+  <section id="rooms">
+    <div class="sh">
+      <div><h2>Otaqlarımız</h2><p>Tərəfdaş klinikalarda saatlıq icarəyə açıq, avadanlıqlı kabinetlər.</p></div>
+      <a class="btn ghost" href="#join">Otaq sorğusu göndər</a>
+    </div>
+    <div class="rooms">
+      <div class="room"><img src="img/room6.webp" alt="Prosedur otağı"><div class="in"><div><h3>Prosedur otağı</h3><span class="badge"><span class="dot"></span>Bu həftə boş saatlar var</span></div><span class="price num">20–30 AZN</span></div></div>
+      <div class="room"><img src="img/room7.webp" alt="Müasir palata"><div class="in"><div><h3>Müasir palata</h3><span class="badge"><span class="dot"></span>Bu həftə boş saatlar var</span></div><span class="price num">15–20 AZN</span></div></div>
+      <div class="room"><img src="img/room9.webp" alt="İki yerlik palata"><div class="in"><div><h3>İki yerlik palata</h3><span class="badge"><span class="dot"></span>Bu həftə boş saatlar var</span></div><span class="price num">15–20 AZN</span></div></div>
+    </div>
+  </section>
+
+  <!-- DOCTORS -->
+  <section id="doctors">
+    <div class="dh">
+      <h2>Həkimlərimiz</h2>
+      <div class="arr"><button aria-label="Əvvəlki" data-d="-1">‹</button><button aria-label="Növbəti" data-d="1">›</button></div>
+    </div>
+    <div class="under"></div>
+    <div class="dtrack" id="dtrack">
+      <div class="doc"><div class="pic"><img src="img/doc1.jpg" alt=""><span class="vf">✓ Doğrulanıb</span></div><h3>Dr. Elvin Məmmədov</h3><span>Terapiya</span></div>
+      <div class="doc"><div class="pic"><img src="img/doc2.jpg" alt=""><span class="vf">✓ Doğrulanıb</span></div><h3>Dr. Leyla Həsənova</h3><span>Dermatologiya</span></div>
+      <div class="doc"><div class="pic"><img src="img/doc3.jpg" alt=""><span class="vf">✓ Doğrulanıb</span></div><h3>Dr. Rauf Quliyev</h3><span>Kardiologiya</span></div>
+      <div class="doc"><div class="pic"><img src="img/doc4.jpg" alt=""><span class="vf">✓ Doğrulanıb</span></div><h3>Dr. Nigar Əliyeva</h3><span>Pediatriya</span></div>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<div class="contact" id="join">
+  <div class="wrap cg">
+    <div class="l">
+      <span class="badge">Əlaqə</span>
+      <h2>Pilotda yer al</h2>
+      <p>Formu doldur — komandamız 24 saat ərzində səninlə əlaqə saxlayacaq.</p>
+      <ul><li>Həkimlər: ilk qəbullar risksiz</li><li>Klinikalar: boş saatlardan gəlir</li><li>Pilot Bakıda başlayır</li></ul>
+    </div>
+    <form class="cform glass" id="cf">
+      <div class="seg">
+        <label><input type="radio" name="r" value="doctor" checked><span>Həkiməm</span></label>
+        <label><input type="radio" name="r" value="clinic"><span>Klinikayam</span></label>
+      </div>
+      <div class="two">
+        <div class="f"><label for="n">Ad, soyad</label><input id="n" required></div>
+        <div class="f"><label for="p">Telefon</label><input id="p" type="tel" placeholder="+994" required></div>
+      </div>
+      <div class="f"><label for="s">İxtisas / klinika adı</label><input id="s" placeholder="Məs. terapevt"></div>
+      <button class="btn" type="submit">Göndər</button>
+      <div class="msg" id="cmsg"></div>
+    </form>
+  </div>
+</div>
+
+<footer><div class="wrap"><span>© 2026 ClinicShare · Komanda Innovation</span><span>Bakı, Azərbaycan</span></div></footer>
+
+<!-- JOIN AS DOCTOR -->
+<dialog id="jd">
+  <div class="mh"><div><h2>Həkim kimi qoşul</h2><p>Profilin yoxlamadan sonra pasiyentlərə görünəcək.</p></div><button class="x" id="jx" aria-label="Bağla">×</button></div>
+  <form id="jf">
+    <div class="up"><div class="pv" id="pv">+</div><div><label for="jp">Şəkil yüklə</label><div style="font-size:12px;color:var(--meta)">JPG/PNG, istəyə bağlı</div><input id="jp" type="file" accept="image/*"></div></div>
+    <div class="f"><label for="jn">Ad, soyad</label><input id="jn" placeholder="Məs. Aysel Rzayeva" required></div>
+    <div class="two">
+      <div class="f"><label for="js">İxtisas</label><select id="js" required><option value="">Seçin</option><option>Terapiya</option><option>Pediatriya</option><option>Kardiologiya</option><option>Dermatologiya</option><option>Ginekologiya</option><option>Nevrologiya</option><option>Fizioterapiya və Reabilitasiya</option><option>Stomatologiya</option></select></div>
+      <div class="f"><label for="jt">Telefon</label><input id="jt" type="tel" placeholder="+994" required></div>
+    </div>
+    <div class="f"><label for="je">E-poçt</label><input id="je" type="email" placeholder="istəyə bağlı"></div>
+    <label class="chk"><input type="checkbox" required> Diplom və ixtisas sertifikatımı yoxlama üçün təqdim etməyə razıyam.</label>
+    <button class="btn" type="submit">Qeydiyyatı tamamla</button>
+    <div class="msg" id="jmsg"></div>
+  </form>
+</dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ini=n=>n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+function docCard(d){
+  const pic=d.photo?`<img src="${d.photo}" alt="">`:`<div class="ini">${esc(ini(d.name))}</div>`;
+  return `<div class="doc"><div class="pic">${pic}<span class="st">Yoxlanılır</span></div><h3>Dr. ${esc(d.name)}</h3><span>${esc(d.specialty)}</span></div>`;
+}
+fetch('/api/doctors').then(r=>r.ok?r.json():[]).then(list=>list.forEach(d=>$('#dtrack').insertAdjacentHTML('beforeend',docCard(d)))).catch(()=>{});
+
+document.querySelectorAll('.arr button').forEach(b=>b.onclick=()=>{const t=$('#dtrack');t.scrollBy({left:(t.clientWidth/4+6)*Number(b.dataset.d),behavior:'smooth'})});
+
+// join modal
+let photo=null;
+document.querySelectorAll('[data-join]').forEach(b=>b.onclick=()=>{$('#jmsg').className='msg';$('#jd').showModal()});
+$('#jx').onclick=()=>$('#jd').close();
+$('#jp').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const img=new Image();img.onload=()=>{
+    const c=document.createElement('canvas'),s=Math.min(1,500/Math.max(img.width,img.height));
+    c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    photo=c.toDataURL('image/jpeg',.82);$('#pv').style.backgroundImage=`url(${photo})`;$('#pv').textContent='';
+  };img.src=URL.createObjectURL(f);
+};
+$('#jf').onsubmit=async e=>{
+  e.preventDefault();const m=$('#jmsg');
+  try{
+    const r=await fetch('/api/doctors',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('#jn').value,specialty:$('#js').value,phone:$('#jt').value,email:$('#je').value,photo})});
+    const d=await r.json();if(!r.ok)throw new Error(d.message||'Xəta');
+    $('#dtrack').insertAdjacentHTML('beforeend',docCard(d));
+    m.className='msg ok';m.textContent='Qeydiyyat qəbul olundu! Sənədlərin yoxlanılır — profilin "Həkimlərimiz" bölməsinə əlavə edildi.';
+    e.target.reset();photo=null;$('#pv').style.backgroundImage='';$('#pv').textContent='+';
+    setTimeout(()=>{$('#jd').close();$('#doctors').scrollIntoView();const t=$('#dtrack');t.scrollTo({left:t.scrollWidth,behavior:'smooth'})},1400);
+  }catch(err){m.className='msg err';m.textContent=err.message}
+};
+$('#cf').onsubmit=e=>{e.preventDefault();e.target.reset();const m=$('#cmsg');m.className='msg ok';m.textContent='Təşəkkürlər! Tezliklə əlaqə saxlayacağıq.'};
+</script>
+</body>
+</html>
